@@ -456,6 +456,38 @@
     };
   }
 
+  /* Styles « cinéma » et « bd » : le personnage est dessiné à part, puis éclairé
+     (lumière de côté et contour lumineux) ou encré (contour noir et ombre en aplat). */
+  var OFF = { S: 4, W: 34, H: 64, X: 17, Y: 58 }, offCv = null, offCv2 = null;
+  function drawStyled(ctx, ch, o, style) {
+    var S = OFF.S, w = OFF.W * S, h = OFF.H * S;
+    if (!offCv) { offCv = document.createElement('canvas'); offCv.width = w; offCv.height = h; offCv2 = document.createElement('canvas'); offCv2.width = w; offCv2.height = h; }
+    var g = offCv.getContext('2d'), g2 = offCv2.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h);
+    g.setTransform(S, 0, 0, S, OFF.X * S, OFF.Y * S);
+    drawFigure(g, ch, o.dir || 'down', state(ch, o));
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, w, h);
+    if (style === 'cinema') {
+      g.globalCompositeOperation = 'source-atop';
+      var gr = g.createLinearGradient(0, 0, w, 0);
+      gr.addColorStop(0, 'rgba(255,230,200,0.12)'); gr.addColorStop(0.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(15,15,30,0.55)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g2.drawImage(offCv, 0, 0); g2.globalCompositeOperation = 'source-in'; g2.fillStyle = 'rgba(255,240,215,0.7)'; g2.fillRect(0, 0, w, h);
+      g2.globalCompositeOperation = 'destination-out'; g2.drawImage(offCv, 2.2, 1.5);
+      g.globalCompositeOperation = 'source-over'; g.drawImage(offCv2, 0, 0);
+    } else {
+      // encre : contour autour de la silhouette, ombre en aplat sur le côté droit
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(20,15,30,0.22)'; g.fillRect(w * 0.56, 0, w, h);
+      for (var a = 0; a < 12; a++) g2.drawImage(offCv, Math.cos(a / 12 * Math.PI * 2) * 2.4, Math.sin(a / 12 * Math.PI * 2) * 2.4);
+      g2.globalCompositeOperation = 'source-in'; g2.fillStyle = '#1c1418'; g2.fillRect(0, 0, w, h);
+      g2.globalCompositeOperation = 'source-over'; g2.drawImage(offCv, 0, 0);
+      g.globalCompositeOperation = 'copy'; g.drawImage(offCv2, 0, 0); g.globalCompositeOperation = 'source-over';
+    }
+    ctx.drawImage(offCv, -OFF.X, -OFF.Y, OFF.W, OFF.H);
+  }
+
   C.Sprites = {
         acc: ACC,
     /* Dessine un personnage : (x, y) = position des pattes */
@@ -475,7 +507,9 @@
       var sc = (ch.scale || 1) * (o.scale || 1);
       ctx.scale(sc, sc);
       ctx.translate(0, -bob);
-      drawFigure(ctx, ch, o.dir || 'down', state(ch, o));
+      var style = o.style || C.CHAR_STYLE || 'peint';
+      if (style === 'peint') drawFigure(ctx, ch, o.dir || 'down', state(ch, o));
+      else drawStyled(ctx, ch, o, style);
       ctx.restore();
     },
     /* Portrait pour la boîte de dialogue, le carnet, le téléphone */

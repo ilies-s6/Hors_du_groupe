@@ -72,14 +72,22 @@
   function hairGrad(ctx, col) {
     return lin(ctx, 30, 14, 70, 60, [[0, lit(col, 0.18)], [0.45, col], [1, dark(col, 0.35)]]);
   }
+  /* Cheveux mèche par mèche : des centaines de traits fins qui vont d'une ligne de départ
+     (pts[0..3], la raie ou le haut du crâne) à une ligne d'arrivée (pts[4..7], le bord de
+     la coiffure), avec des pointes qui dépassent un peu : pas de bord net « en casque ». */
   function strands(ctx, col, pts, n, seed) {
-    // fines mèches claires et sombres qui suivent la coiffure
-    for (var i = 0; i < n; i++) {
-      var k = i / Math.max(1, n - 1), x0 = pts[0] + (pts[2] - pts[0]) * k, y0 = pts[1] + (pts[3] - pts[1]) * k;
-      var x1 = pts[4] + (pts[6] - pts[4]) * k, y1 = pts[5] + (pts[7] - pts[5]) * k;
-      ctx.beginPath(); ctx.moveTo(x0, y0);
-      ctx.quadraticCurveTo((x0 + x1) / 2 + (rnd(i, seed) - 0.5) * 6, (y0 + y1) / 2, x1, y1);
-      stroke(ctx, i % 3 === 0 ? rgba(lit(col, 0.45), 0.45) : rgba(dark(col, 0.4), 0.35), 0.5 + rnd(i, seed + 1) * 0.5);
+    var N = n * 26, deep = dark(col, 0.45), light = lit(col, 0.35), shine = lit(col, 0.6);
+    for (var i = 0; i < N; i++) {
+      var k = rnd(i, seed), k2 = Math.min(1, Math.max(0, k + (rnd(i, seed + 1) - 0.5) * 0.08));
+      var x0 = pts[0] + (pts[2] - pts[0]) * k + (rnd(i, seed + 2) - 0.5) * 3, y0 = pts[1] + (pts[3] - pts[1]) * k + (rnd(i, seed + 3) - 0.5) * 2;
+      var x1 = pts[4] + (pts[6] - pts[4]) * k2, y1 = pts[5] + (pts[7] - pts[5]) * k2;
+      var dx = x1 - x0, dy = y1 - y0, d = Math.sqrt(dx * dx + dy * dy) || 1, over = 0.2 + rnd(i, seed + 4) * (seed === 1 || seed === 5 ? 0.9 : 1.8);
+      x1 += dx / d * over; y1 += dy / d * over;
+      var mx = (x0 + x1) / 2 + (rnd(i, seed + 5) - 0.5) * 3 - dy / d * 1.2, my = (y0 + y1) / 2 + dx / d * 1.2;
+      var r = rnd(i, seed + 6), band = Math.abs(my - 25) < 4 ? 1 : 0;
+      ctx.strokeStyle = r < 0.45 ? rgba(deep, 0.55) : r < 0.85 ? rgba(col, 0.6) : rgba(band ? shine : light, band ? 0.7 : 0.5);
+      ctx.lineWidth = 0.22 + rnd(i, seed + 7) * 0.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.stroke();
     }
   }
   function hairBack(ctx, L) {
@@ -160,17 +168,15 @@
       ctx.bezierCurveTo(34.5, 39.5, 31, 42, 29, 46);
     } else {
       // raie au milieu
-      ctx.bezierCurveTo(68, 34, 62, 26, 51, 23); ctx.bezierCurveTo(39, 26, 32, 34, 29, 46);
+      ctx.bezierCurveTo(67, 31, 60, 23.5, 50.5, 21.5); ctx.bezierCurveTo(40, 23.5, 33, 31, 29, 46);
     }
     ctx.closePath(); ctx.fill();
-    ctx.save(); ctx.clip();
-    if (st === 'short') { strands(ctx, col, [38, 17, 62, 17, 34, 33, 64, 32], 12, 1); strands(ctx, col, [30, 30, 70, 30, 31, 42, 69, 42], 6, 5); }
+    if (st === 'short') { strands(ctx, col, [40, 21, 60, 21, 35, 32, 64, 31], 12, 1); strands(ctx, col, [32, 30, 68, 30, 31, 42, 69, 42], 5, 5); }
     else if (st === 'fringe') strands(ctx, col, [40, 16, 70, 24, 36, 39, 67, 34], 16, 2);
     else {
       strands(ctx, col, [50, 18, 50, 18, 31, 42, 46, 25], 8, 3);
       strands(ctx, col, [50, 18, 50, 18, 69, 42, 54, 25], 8, 4);
     }
-    ctx.restore();
     if (st !== 'short' && st !== 'fringe') {
       // mèches qui encadrent le visage
       if (st === 'long' || st === 'bob' || st === 'braids') [-1, 1].forEach(function (s) {
@@ -179,14 +185,12 @@
         ctx.fillStyle = lin(ctx, 50 + s * 18, 38, 50 + s * 22, 80, [[0, col], [1, dark(col, 0.3)]]); ctx.fill();
       });
     }
-    // reflet de lumière sur les cheveux
-    ctx.beginPath(); ctx.moveTo(37, 24); ctx.quadraticCurveTo(44, 19.5, 52, 20.5);
-    stroke(ctx, rgba(lit(col, 0.55), 0.35), 1.8);
   }
 
   /* ---------- Visage ---------- */
   function eye(ctx, x, y, s, m, L, blink, gaze) {
-    var top = blink ? 0.3 : m.top, bot = blink ? 0.3 : m.bot, w = 4.6;
+    var top = (blink ? 0.3 : m.top) * 0.85, bot = (blink ? 0.3 : m.bot) * 0.85, w = 4.1;
+    var flick = /long|bob|ponytail|bun|braids/.test((L.hair && L.hair.style) || '');
     var tilt = (m.tilt || 0) * s;   // coin extérieur qui tombe (tristesse)
     var irisCol = L.eyes || '#5a3b28', skin = L.skin || '#e8b896';
     // creux de l'œil
@@ -202,9 +206,9 @@
       ctx.fillStyle = '#f4efe9'; ctx.fillRect(x - 6, y - 5, 12, 10);
       var gx = x + (gaze ? gaze[0] : 0), gy = y + (gaze ? gaze[1] : 0) + 0.2;
       ctx.fillStyle = rad(ctx, gx, gy, 0.3, 2.5, [[0, lit(irisCol, 0.25)], [0.7, irisCol], [1, dark(irisCol, 0.5)]]);
-      ell(ctx, gx, gy, 2.4, 2.45); ctx.fill();
-      ell(ctx, gx, gy, 1.05, 1.05); ctx.fillStyle = '#120c0c'; ctx.fill();
-      ell(ctx, gx + 0.8, gy - 0.9, 0.55, 0.55); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill();
+      ell(ctx, gx, gy, 2.05, 2.1); ctx.fill();
+      ell(ctx, gx, gy, 0.9, 0.9); ctx.fillStyle = '#120c0c'; ctx.fill();
+      ell(ctx, gx + 0.7, gy - 0.8, 0.42, 0.42); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fill();
       // ombre de la paupière supérieure
       ctx.fillStyle = lin(ctx, 0, y - top, 0, y - top + 2.2, [[0, 'rgba(60,30,30,0.35)'], [1, 'rgba(60,30,30,0)']]);
       ctx.fillRect(x - 6, y - 5, 12, 5);
@@ -215,10 +219,9 @@
     // trait de la paupière supérieure et cils
     ctx.beginPath(); ctx.moveTo(x - w * s, y + tilt * 0.4);
     ctx.bezierCurveTo(x - w * 0.5 * s, y - top, x + w * 0.5 * s, y - top, x + w * s, y - 0.4 - tilt * 0.6);
-    stroke(ctx, '#2a1a18', blink ? 1 : 1.15);
+    stroke(ctx, '#2a1a18', blink ? 0.9 : 0.85);
     if (!blink) {
-      ctx.beginPath(); ctx.moveTo(x + w * s, y - 0.4 - tilt * 0.6); ctx.lineTo(x + (w + 1.1) * s, y - 1.3 - tilt * 0.6);
-      stroke(ctx, '#2a1a18', 0.8);
+      if (flick) { ctx.beginPath(); ctx.moveTo(x + w * s, y - 0.4 - tilt * 0.6); ctx.lineTo(x + (w + 0.9) * s, y - 1.1 - tilt * 0.6); stroke(ctx, '#2a1a18', 0.6); }
       // pli de la paupière
       ctx.beginPath(); ctx.moveTo(x - w * 0.7 * s, y - top - 1.1); ctx.quadraticCurveTo(x, y - top - 2.4, x + w * 0.8 * s, y - top - 0.9 - tilt * 0.4);
       stroke(ctx, rgba(dark(skin, 0.45), 0.35), 0.6);
@@ -284,7 +287,7 @@
     var main = o.main || '#5b7db1', trim = o.trim || '#ffffff', top = o.top || 'tshirt', skin = L.skin || '#e8b896';
     // cou
     ctx.fillStyle = lin(ctx, 0, 62, 0, 82, [[0, dark(skin, 0.28)], [0.4, dark(skin, 0.1)], [1, skin]]);
-    P(ctx, [42, 60, 58, 60, 59.5, 82, 40.5, 82]); ctx.fill();
+    P(ctx, [40.5, 60, 59.5, 60, 61.5, 82, 38.5, 82]); ctx.fill();
     // épaules
     ctx.beginPath();
     ctx.moveTo(2, 101); ctx.bezierCurveTo(3, 88, 10, 82, 24, 79.5); ctx.bezierCurveTo(32, 78, 38, 76.5, 41, 75.5);
@@ -416,8 +419,9 @@
     var mood = MOODS[opt.mood] || MOODS.neutral;
     var acc = C.arr ? C.arr(o.acc || []) : (o.acc || []);
     var hasHat = acc.indexOf('cap') >= 0 || acc.indexOf('beanie') >= 0;
-    hairBack(ctx, L);
+    ctx.save(); ctx.translate(50, 76); ctx.scale(0.92, 0.92); ctx.translate(-50, -76); hairBack(ctx, L); ctx.restore();
     body(ctx, o, L);
+    ctx.save(); ctx.translate(50, 76); ctx.scale(0.92, 0.92); ctx.translate(-50, -76);
     // ombre du menton sur le cou
     ell(ctx, 50, 69, 10, 4); ctx.fillStyle = rgba(dark(skin, 0.5), 0.25); ctx.fill();
     // oreilles
@@ -467,30 +471,103 @@
       // sous un bonnet ou une casquette : seulement les côtés
       [-1, 1].forEach(function (s) { ctx.beginPath(); ctx.moveTo(50 + s * 21, 36); ctx.quadraticCurveTo(50 + s * 21.5, 42, 50 + s * 19.8, 46); ctx.lineTo(50 + s * 18, 37); ctx.closePath(); ctx.fillStyle = L.hair.color; ctx.fill(); });
     }
-    acc.forEach(function (a) { if (ACCP[a]) ACCP[a](ctx, o); });
+    acc.forEach(function (a) { if (ACCP[a] && a !== 'lanyard' && a !== 'whistle') ACCP[a](ctx, o); });
+    ctx.restore();
+    acc.forEach(function (a) { if (a === 'lanyard' || a === 'whistle') ACCP[a](ctx, o); });
+  }
+
+  /* ---------- Styles de rendu ----------
+     peint  : peinture numérique douce, grain léger
+     cinema : lumière de côté contrastée, fond sombre, lumière de contour
+     bd     : bande dessinée réaliste, encrage et ombres en aplats */
+  var grainTile = null;
+  function grain(ctx, w, h, a) {
+    if (!grainTile) {
+      grainTile = document.createElement('canvas'); grainTile.width = grainTile.height = 96;
+      var g = grainTile.getContext('2d'), d = g.createImageData(96, 96);
+      for (var i = 0; i < d.data.length; i += 4) { var v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+      g.putImageData(d, 0, 0);
+    }
+    ctx.save(); ctx.globalAlpha = a; ctx.globalCompositeOperation = 'overlay';
+    ctx.fillStyle = ctx.createPattern(grainTile, 'repeat'); ctx.fillRect(0, 0, w, h); ctx.restore();
+  }
+  function posterize(cv, levels) {
+    var g = cv.getContext('2d'), d = g.getImageData(0, 0, cv.width, cv.height), p = d.data, st = 255 / (levels - 1);
+    for (var i = 0; i < p.length; i += 4) {
+      if (!p[i + 3]) continue;
+      // garde la teinte, mais réduit la lumière à quelques paliers (aplats de BD)
+      var l = (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) || 1, q = Math.round(l / st) * st, k = Math.max(0.35, q / l);
+      p[i] = Math.min(255, p[i] * k); p[i + 1] = Math.min(255, p[i + 1] * k); p[i + 2] = Math.min(255, p[i + 2] * k);
+      p[i + 3] = p[i + 3] > 120 ? 255 : 0;
+    }
+    g.putImageData(d, 0, 0);
+  }
+  function outline(src, col, r) {
+    // contour d'encre autour de la silhouette
+    var o = document.createElement('canvas'); o.width = src.width; o.height = src.height;
+    var g = o.getContext('2d');
+    for (var a = 0; a < 16; a++) g.drawImage(src, Math.cos(a / 16 * Math.PI * 2) * r, Math.sin(a / 16 * Math.PI * 2) * r);
+    g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, o.width, o.height);
+    return o;
   }
 
   C.Sprites.portrait = function (canvas, ch, opt) {
     opt = opt || {};
+    var style = opt.style || C.CHAR_STYLE || 'peint';
     // résolution doublée : nettes même sur les écrans haute définition
     if (!canvas._hd) { canvas._hd = true; var k = Math.min(2, 300 / Math.max(canvas.width, canvas.height)); if (k > 1) { canvas.width = Math.round(canvas.width * k); canvas.height = Math.round(canvas.height * k); } }
     var ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    var c = ch.colors || {};
     if (opt.bg !== false) {
-      var c = ch.colors || {};
-      ctx.fillStyle = lin(ctx, 0, 0, 0, h, [[0, c.bg || '#fbe7c6'], [1, c.bg2 || '#e9b97a']]);
+      if (style === 'cinema') {
+        ctx.fillStyle = lin(ctx, 0, 0, w, h, [[0, mix(c.bg2 || '#e9b97a', '#20222c', 0.55)], [1, '#14151c']]);
+      } else if (style === 'bd') {
+        ctx.fillStyle = lin(ctx, 0, 0, 0, h, [[0, mix(c.bg || '#fbe7c6', '#f3ead6', 0.5)], [1, mix(c.bg2 || '#e9b97a', '#f3ead6', 0.3)]]);
+      } else ctx.fillStyle = lin(ctx, 0, 0, 0, h, [[0, mix(c.bg || '#fbe7c6', '#8a8d96', 0.25)], [1, mix(c.bg2 || '#e9b97a', '#5a5d68', 0.35)]]);
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = rad(ctx, w * 0.35, h * 0.3, 0, w * 0.8, [[0, 'rgba(255,255,255,0.35)'], [1, 'rgba(255,255,255,0)']]);
-      ctx.fillRect(0, 0, w, h);
+      if (style !== 'cinema') { ctx.fillStyle = rad(ctx, w * 0.35, h * 0.3, 0, w * 0.8, [[0, 'rgba(255,255,255,0.3)'], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(0, 0, w, h); }
     }
+    // le personnage est dessiné à part, puis éclairé selon le style
+    var fig = document.createElement('canvas'); fig.width = w; fig.height = h;
+    var f = fig.getContext('2d');
     var s = Math.min(w, h) / 100;
-    ctx.save();
-    ctx.translate((w - 100 * s) / 2, (h - 100 * s) / 2 + 2 * s);
-    ctx.scale(s, s);
-    ctx.translate(50, 56); ctx.scale(1.1, 1.1); ctx.translate(-50, -54);
-    drawBust(ctx, ch, { mood: opt.mood || 'neutral', blink: false, talk: opt.talk });
-    ctx.restore();
+    f.translate((w - 100 * s) / 2, (h - 100 * s) / 2 + 2 * s);
+    f.scale(s, s);
+    f.translate(50, 56); f.scale(1.1, 1.1); f.translate(-50, -54);
+    drawBust(f, ch, { mood: opt.mood || 'neutral', blink: false, talk: opt.talk });
+    f.setTransform(1, 0, 0, 1, 0, 0);
+    if (style === 'cinema') {
+      f.globalCompositeOperation = 'source-atop';
+      f.fillStyle = lin(f, w * 0.2, 0, w * 0.85, 0, [[0, 'rgba(255,236,210,0.10)'], [0.45, 'rgba(20,18,30,0)'], [1, 'rgba(15,14,28,0.62)']]);
+      f.fillRect(0, 0, w, h);
+      f.fillStyle = lin(f, 0, 0, 0, h, [[0.6, 'rgba(10,10,20,0)'], [1, 'rgba(10,10,20,0.5)']]); f.fillRect(0, 0, w, h);
+      // lumière de contour, à droite
+      var rim = document.createElement('canvas'); rim.width = w; rim.height = h;
+      var rg = rim.getContext('2d'); rg.drawImage(fig, 0, 0); rg.globalCompositeOperation = 'source-in'; rg.fillStyle = 'rgba(160,200,255,0.55)'; rg.fillRect(0, 0, w, h);
+      rg.globalCompositeOperation = 'destination-out'; rg.drawImage(fig, -w * 0.012, 0);
+      f.globalCompositeOperation = 'source-over'; f.drawImage(rim, 0, 0);
+      ctx.drawImage(fig, 0, 0); grain(ctx, w, h, 0.10);
+    } else if (style === 'bd') {
+      posterize(fig, 7);
+      ctx.drawImage(outline(fig, '#1c1418', Math.max(1, w / 110)), 0, 0);
+      ctx.drawImage(fig, 0, 0);
+      // traits intérieurs à l'encre
+      ctx.save(); ctx.translate((w - 100 * s) / 2, (h - 100 * s) / 2 + 2 * s); ctx.scale(s, s); ctx.translate(50, 56); ctx.scale(1.1, 1.1); ctx.translate(-50, -54);
+      ctx.translate(50, 76); ctx.scale(0.92, 0.92); ctx.translate(-50, -76);
+      facePath(ctx); stroke(ctx, 'rgba(28,20,24,0.85)', 0.9);
+      ctx.beginPath(); ctx.moveTo(52.2, 47); ctx.bezierCurveTo(53.8, 51, 54.6, 54.5, 53.6, 57); stroke(ctx, 'rgba(28,20,24,0.6)', 0.6);
+      ctx.restore();
+      grain(ctx, w, h, 0.05);
+    } else {
+      // peint : ombre douce sous le personnage, couleurs un peu adoucies, grain fin
+      f.globalCompositeOperation = 'source-atop';
+      f.fillStyle = lin(f, w * 0.3, 0, w, 0, [[0, 'rgba(255,240,220,0.06)'], [1, 'rgba(30,25,45,0.22)']]); f.fillRect(0, 0, w, h);
+      ctx.save(); ctx.filter = 'blur(' + Math.max(0.3, w / 400).toFixed(2) + 'px)'; ctx.drawImage(fig, 0, 0); ctx.restore();
+      ctx.globalAlpha = 0.55; ctx.drawImage(fig, 0, 0); ctx.globalAlpha = 1;
+      grain(ctx, w, h, 0.07);
+    }
     if (opt.unknown) {
       ctx.fillStyle = 'rgba(30,30,50,0.62)'; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(w * 0.4) + 'px sans-serif';
