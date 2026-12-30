@@ -300,14 +300,14 @@
     var b = L.bottom || {}, bt = b.type || 'jeans', bc = b.color || '#3d4a66';
     var shoe = L.shoes || '#f2f2f2', sole = L.sole || '#d9d9d9', skin = SKINOF(L);
     var sd = side(d), walk = Math.sin(s.step), lift = Math.abs(walk);
-    var top = -13.5;
+    var top = -20;
     var legs = sd ? [[-1, walk * 2.6], [1, -walk * 2.6]] : [[-2.6, 0], [2.6, 0]];
     legs.forEach(function (lg, i) {
       var lx = sd ? lg[0] * 0.8 + lg[1] * sd : lg[0];
       var up = sd ? 0 : (i === 0 ? Math.max(0, walk) : Math.max(0, -walk)) * 1.6;
       var y1 = -1.4 - up;
       var bare = bt === 'shorts' || bt === 'skirt';
-      var mid = bt === 'shorts' ? top + 6 : bt === 'skirt' ? top + 4.5 : y1;
+      var mid = bt === 'shorts' ? top + 8.5 : bt === 'skirt' ? top + 8 : y1;
       if (bare) box(ctx, lx - 1.6, mid - 1, 3.2, y1 - mid + 1.2, 1.4, skin);
       if (bt !== 'skirt') box(ctx, lx - 2.2, top, 4.4, mid - top + (bare ? 0 : 0.4), 1.6, bc);
       if (bt === 'joggers' && !bare) box(ctx, lx - 2.1, y1 - 1.8, 4.2, 1.8, 0.8, shade(bc, -0.15), false);
@@ -316,7 +316,7 @@
       oval(ctx, fx, y1 + 0.2, sd ? 3.4 : 2.6, 1.9, shoe);
       ctx.fillStyle = sole; ctx.fillRect(fx - (sd ? 3.2 : 2.4), y1 + 1.1, sd ? 6.4 : 4.8, 0.7);
     });
-    if (bt === 'skirt') path(ctx, [-5.6, top - 0.6, 5.6, top - 0.6, 7, top + 5.2, -7, top + 5.2], bc);
+    if (bt === 'skirt') path(ctx, [-5.6, top - 0.6, 5.6, top - 0.6, 7.2, top + 8.6, -7.2, top + 8.6], bc);
     return lift;
   }
 
@@ -327,7 +327,7 @@
     var arms = sd ? [[0, walk * 2.2]] : [[-1, walk * 1.4], [1, -walk * 1.4]];
     arms.forEach(function (a) {
       var ax = sd ? -sd * 0.5 + a[1] * sd : a[0] * 7.4;
-      var hy = -13.8 + (sd ? 0 : a[1] * 0.4), sx = sd ? -sd * 0.5 : a[0] * 6.8;
+      var hy = -6 + (sd ? 0 : a[1] * 0.4), sx = sd ? -sd * 0.5 : a[0] * 6.8;
       if (!front && !sd) return;
       // manche
       ctx.beginPath();
@@ -430,7 +430,7 @@
 
   /* Proportions : jambes un peu allongées, tête un peu réduite, pour des
      silhouettes de collégiens plutôt que de « grosses têtes ». */
-  var LEG_K = 1.15, BODY_UP = 3.1, HEAD_K = 0.88;
+  var LEG_K = 1, BODY_UP = 7.6, HEAD_K = 0.64;
   function drawFigure(ctx, ch, d, s) {
     var L = ch.look || {}, o = s.outfit || {};
     ctx.save(); ctx.scale(1, LEG_K); legsHuman(ctx, d, s, L); ctx.restore();

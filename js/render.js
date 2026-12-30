@@ -663,7 +663,7 @@
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
       this.dpr = dpr;
-      this.zoom = C.clamp(Math.min(w / (24 * T), h / (14 * T)), 0.8, 2.6);
+      this.zoom = C.clamp(Math.min(w / (20 * T), h / (12 * T)), 0.8, 2.8);
       if (Math.min(w, h) < 520) this.zoom = C.clamp(Math.min(w / (20 * T), h / (12 * T)), 0.9, 2);
       this.vw = w / this.zoom; this.vh = h / this.zoom;
     },
