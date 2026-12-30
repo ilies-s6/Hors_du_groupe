@@ -24,7 +24,7 @@ cyberharcèlement, cité dans l'application « Aide » du téléphone du jeu.
 **Avec un petit serveur local** (si ton navigateur bloque quelque chose) :
 
 ```bash
-cd Le_cri_du_coq
+cd Hors_du_groupe
 python3 -m http.server 8000
 ```
 puis ouvre <http://localhost:8000>.
