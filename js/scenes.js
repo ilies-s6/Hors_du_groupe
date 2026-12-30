@@ -167,7 +167,7 @@
     }
   };
 
-  /* Cinématique : le joueur ne contrôle plus le coq pendant quelques secondes. */
+  /* Cinématique : le joueur ne contrôle plus Noé pendant quelques secondes. */
   C.Cutscene = {
     active: false, steps: null, i: 0, timer: 0, done: null, camTarget: null,
     play: function (steps, done) {
