@@ -1,5 +1,5 @@
 /* =========================================================
-   LE CRI DU COQ — Noyau du moteur
+   HORS DU GROUPE — Noyau du moteur
    Espace de noms global, hasard, état du jeu, conditions, effets.
    ========================================================= */
 window.CDC = window.CDC || {};

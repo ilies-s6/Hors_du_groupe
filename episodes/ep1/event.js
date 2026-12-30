@@ -65,7 +65,7 @@
     },
 
     rules: [
-      // --- L'agneau doit être là ! ---
+      // --- Milo doit être là ! ---
       { if: { notInvited: ['agneau'] }, integ: -50, cohesion: -3, stop: true,
         text: 'Milo n\'était pas invité. Depuis la fenêtre du CDI, il entend les rires dans la cour. L\'activité s\'est faite… sans lui.' },
 
@@ -77,7 +77,7 @@
       { if: { activity: 'atelier' }, integ: 7, cohesion: 3,
         text: 'Tout le monde s\'installe autour des grands panneaux pour peindre la fresque du hall. Pas de gagnant, pas de perdant.' },
 
-      // --- Le rôle de l'agneau ---
+      // --- Le rôle de Milo ---
       { if: { activity: 'chasse', role: { agneau: 'chercheur' } }, integ: 6,
         text: 'Chercheur, Milo connaît chaque recoin du collège : il a même dessiné son plan. C\'est lui qui trouve l\'énigme décisive ! Son équipe l\'acclame.',
         bubble: { who: 'agneau', text: 'Par ici ! Je sais où c\'est !' } },
@@ -96,7 +96,7 @@
       { if: { role: { agneau: ['organisateur', 'capitaine'] }, state: { max: { trust_agneau: 2 } } }, integ: -3,
         text: 'Ce rôle était trop exposé pour Milo : il n\'avait pas encore assez confiance. Ce n\'est pas sa faute, il aurait fallu d\'abord gagner sa confiance.' },
 
-      // --- Le renard ---
+      // --- Maxence ---
       { if: { notInvited: ['renard'] }, integ: -3, cohesion: -4, flag: 'non_resolu',
         text: 'Sans Maxence, Milo respire. Mais Maxence, vexé, raconte partout que l\'activité était « nulle ». Le problème n\'est pas réglé : il est juste mis de côté.' },
       { if: { activity: 'tournoi', sameTeam: ['agneau', 'renard'] }, integ: -7, cohesion: -2,
@@ -111,7 +111,7 @@
         text: 'Maxence joue le jeu. Des limites ont été posées : il sait que tout le monde veille.' },
       { if: { invited: ['renard'], competitive: true, not: { state: LIMITS } }, integ: -2, cohesion: -1,
         text: 'Personne ne lui a posé de limites : Maxence lance des piques d\'une équipe à l\'autre.',
-        bubble: { who: 'renard', text: 'Hé, Bêêêlo, tu veux un mouchoir ?' } },
+        bubble: { who: 'renard', text: 'Hé, Miloser, tu veux un mouchoir ?' } },
       { if: { invited: ['renard'], competitive: false, not: { state: LIMITS } }, integ: -1,
         text: 'Maxence lâche une ou deux remarques. Rien de « grave »… mais Milo se crispe.' },
       { if: { role: { renard: ['capitaine', 'organisateur'] }, not: { state: { flag: 'renard_limites' } } }, integ: -2, cohesion: -2,
@@ -128,7 +128,7 @@
       { if: { notInvited: ['chien'] }, integ: -2,
         text: 'Nina n\'était pas là. Milo cherche du regard un visage rassurant.' },
 
-      // --- Le cheval ---
+      // --- Inès ---
       { if: { role: { cheval: 'observateur' }, state: { flag: 'cheval_engage' } }, integ: 1, cohesion: 3,
         text: 'Observatrice, Inès veille. À la première remarque déplacée, elle dit calmement « Stop. » Et ça marche.',
         bubble: { who: 'cheval', text: 'Stop. Ça, c\'est pas drôle.' } },
@@ -137,7 +137,7 @@
       { if: { notInvited: ['cheval'] }, cohesion: -1,
         text: 'Inès n\'était pas là. Dommage : elle voulait se rattraper.' },
 
-      // --- Le cochon ---
+      // --- Hugo ---
       { if: { competitive: true, sameTeam: ['cochon', 'renard'] }, integ: -2,
         text: 'Dans l\'équipe de Maxence, Hugo retombe dans ses vieilles habitudes et rit à ses « blagues ».' },
       { if: { invited: ['cochon'], notSameTeam: ['cochon', 'renard'], state: { flag: 'cochon_excuses' } }, integ: 3, cohesion: 1,

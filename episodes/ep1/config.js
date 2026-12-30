@@ -1,11 +1,11 @@
 /* =========================================================
-   CONFIGURATION — Épisode 1 : « Le secret de l'agneau »
+   CONFIGURATION — Épisode 1 : « Le secret de Milo »
    Réglages généraux, chronologie (jours et moments), solution de l'enquête,
    variantes de rejouabilité, objectifs affichés, textes de la révélation et du bilan.
    ========================================================= */
 CDC.ep('ep1').config = {
   number: 1,
-  title: 'Le secret de l\'agneau',
+  title: 'Le secret de Milo',
   player: 'coq',
   start: [24.5, 21],            // position de départ (remplacée par celle du moment de la journée)
   openingLine: 'Lundi matin. Allez, Noé, c\'est parti.',
@@ -220,7 +220,7 @@ CDC.ep('ep1').config = {
         '<div>📱 Conseil<span>tourne l\'écran à l\'horizontale</span></div></div>' }
   ],
 
-  about: '<p><b>Le Cri du Coq</b> est un jeu d\'enquête éducatif sur le harcèlement scolaire, pour les 11-15 ans.</p>' +
+  about: '<p><b>Hors du groupe</b> est un jeu d\'enquête éducatif sur le harcèlement scolaire, pour les 11-15 ans.</p>' +
     '<p>Tous les personnages, les lieux et les messages sont <b>inventés</b>. La messagerie « Piaf » n\'existe pas : elle a été créée pour le jeu.</p>' +
     '<p>Si tu vis ou si tu vois une situation de harcèlement, parles-en à un adulte de confiance (parent, CPE, professeur, infirmière scolaire).</p>' +
     '<p>En France, le <b>3018</b> est le numéro national, gratuit et anonyme, contre le harcèlement et le cyberharcèlement (téléphone, tchat, appli).</p>',
@@ -239,7 +239,7 @@ CDC.ep('ep1').config = {
   reveal: {
     thoughts: [
       'Attends…',
-      '« Bêêêlo » devant les casiers. « C\'est pris » à la cantine. La photo du skatepark dans le groupe. Le casier tagué…',
+      '« Miloser » devant les casiers. « C\'est pris » à la cantine. La photo du skatepark dans le groupe. Le casier tagué…',
       'Pris un par un, ça paraît petit. Mais ça arrive encore, et encore. Au collège, et le soir sur les téléphones.',
       'Ce n\'est pas une simple blague…'
     ],

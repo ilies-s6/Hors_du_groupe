@@ -152,7 +152,7 @@
     });
     C.UI.$('btn-resume').addEventListener('click', function () { go(C.Save.load(EP_ID)); });
     C.UI.$('btn-howto').addEventListener('click', function () { C.UI.modal({ icon: '🎮', title: 'Commandes', html: C.UI.controlsHtml(), buttons: [{ text: 'Compris' }] }); });
-    C.UI.$('btn-about').addEventListener('click', function () { C.UI.modal({ icon: '🐓', title: 'À propos', html: ep.config.about, buttons: [{ text: 'Fermer' }] }); });
+    C.UI.$('btn-about').addEventListener('click', function () { C.UI.modal({ icon: '👥', title: 'À propos', html: ep.config.about, buttons: [{ text: 'Fermer' }] }); });
 
     // Les élèves du collège, en bas du menu
     var cv = C.UI.$('title-cast');

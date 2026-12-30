@@ -34,7 +34,7 @@ CDC.ep('ep1').ambient = [
   { id: 'a_recre_groupe', if: { slot: 'l_recre', flag: 'scene_cour_done' }, members: ['renard', 'cochon', 'jade'], radius: 5, gap: [6, 10], lines: [
     { if: { notFlag: 'recre_choix' }, say: [['renard', 'Noé ! Viens, on t\'attend !']] },
     [['renard', 'Nina, elle se prend pour la police.'], ['jade', 'Laisse-la.'], ['cochon', 'Hé hé…']],
-    [['renard', 'Bêêê ! Hahaha !'], ['cochon', 'Bêêê !'], ['jade', 'Arrêtez 😂']],
+    [['renard', 'Looooser ! Hahaha !'], ['cochon', 'Loooser !'], ['jade', 'Arrêtez 😂']],
     { if: { flag: 'change_sujet' }, say: [['cochon', 'Du coup, l\'exo 4, c\'était quoi la réponse ?'], ['renard', 'Pff, demande au délégué.']] }
   ] },
 
