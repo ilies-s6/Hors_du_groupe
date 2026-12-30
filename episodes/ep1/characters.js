@@ -3,9 +3,9 @@
    ---------------------------------------------------------
    id        : identifiant utilisé partout (dialogues, indices...)
    name      : prénom affiché · role : affiché à côté du prénom dans les dialogues
-   species   : dessin utilisé (voir js/sprites.js : coq, agneau, renard, cochon,
-               cheval, chien, chouette, chat, lapin, canard, blaireau)
-   colors    : couleurs de l'animal (et du portrait : bg, bg2 ; tag = étiquette du nom)
+   look      : apparence (voir js/sprites.js) : skin (peau), hair { style, color },
+               beard, eyes, bottom { type, color }, shoes, sole
+   colors    : couleurs du portrait : bg, bg2 ; tag = étiquette du nom
    outfit    : vêtements { top: 'hoodie'|'tshirt'|'jacket'|'cardigan'|'tracksuit'|'sweater',
                main, trim, inner, bag, acc: ['glasses', 'cap', 'beanie', 'headphones',
                'headband', 'clip', 'lanyard', 'whistle'] }
@@ -25,8 +25,9 @@
 
   CDC.ep('ep1').characters = [
     {
-      id: 'coq', player: true, name: 'Noé', short: 'Noé', role: 'toi', emoji: '🐓', species: 'coq', speciesName: 'coq',
-      colors: { body: '#fff6e6', comb: '#e53935', tail: '#2e8b6f', tail2: '#f57c00', bg: '#fff1d6', bg2: '#f6c27a', tag: '#e8590c' },
+      id: 'coq', player: true, name: 'Noé', short: 'Noé', role: 'toi',
+      look: { skin: '#d9a27c', hair: { style: 'short', color: '#2e211b' }, bottom: { type: 'jeans', color: '#33415e' }, shoes: '#f4f4f2' },
+      colors: { bg: '#fff1d6', bg2: '#f6c27a', tag: '#e8590c' },
       outfit: { top: 'hoodie', main: '#3d5a98', trim: '#f4f1ea', bag: '#e2574c' },
       sheet: {
         subtitle: 'Toi · délégué de la 5e B · curieux, observateur, empathique',
@@ -42,10 +43,11 @@
       }
     },
 
-    /* ---------------- Milo, l'agneau ---------------- */
+    /* ---------------- Milo ---------------- */
     {
-      id: 'agneau', name: 'Milo', short: 'Milo', role: '5e B', emoji: '🐑', species: 'agneau', speciesName: 'agneau', trustVar: 'trust_agneau',
-      colors: { body: '#fbfbf7', face: '#5d5560', bg: '#eef3ff', bg2: '#b9c8f0', tag: '#5b6fb5' },
+      id: 'agneau', name: 'Milo', short: 'Milo', role: '5e B', trustVar: 'trust_agneau',
+      look: { skin: '#f1d0b6', hair: { style: 'curly', color: '#8a6744' }, eyes: '#3b5a7a', bottom: { type: 'pants', color: '#a39a86' }, shoes: '#6b4b34', sole: '#4a3324' },
+      colors: { bg: '#eef3ff', bg2: '#b9c8f0', tag: '#5b6fb5' },
       outfit: { top: 'cardigan', main: '#8aa6c8', inner: '#f4f1ea', trim: '#f2c94c', bag: '#6d8f5a', acc: ['glasses'] },
       moods: [
         { if: after({ min: { trust_agneau: 4 } }), mood: 'happy' },
@@ -77,7 +79,7 @@
         facts: [
           { text: 'Dans ta classe depuis la 6e. Il dessine des cartes et des BD incroyables.' },
           { if: { anyClue: ['c_photo', 'c_banc'] }, text: 'En 6e, il faisait pleinement partie du groupe.' },
-          { if: { anyClue: ['c_scene_casier', 'c_casier'] }, text: 'On l\'appelle « Bêêêlo » devant les casiers.' },
+          { if: { anyClue: ['c_scene_casier', 'c_casier'] }, text: 'On l\'appelle « Miloser » devant les casiers.' },
           { if: { anyClue: ['c_scene_cantine', 'c_table'] }, text: 'À la cantine, on lui dit que les places sont « prises ».' },
           { if: { anyClue: ['c_coin', 'c_carnet'] }, text: 'Il va souvent seul au jardin, dans l\'espace calme.' },
           { if: { anyClue: ['c_agneau_evite', 'c_agneau_mots'] }, text: 'Il évite la cour, surtout quand Maxence y est.' },
@@ -90,10 +92,11 @@
       }
     },
 
-    /* ---------------- Maxence, le renard ---------------- */
+    /* ---------------- Maxence ---------------- */
     {
-      id: 'renard', name: 'Maxence', short: 'Maxence', role: '5e B', emoji: '🦊', species: 'renard', speciesName: 'renard', trustVar: 'trust_renard',
-      colors: { body: '#f07a2a', chest: '#fff4e8', dark: '#4a2c1a', bg: '#fff0e0', bg2: '#f5b37a', tag: '#d9480f' },
+      id: 'renard', name: 'Maxence', short: 'Maxence', role: '5e B', trustVar: 'trust_renard',
+      look: { skin: '#efc6a6', hair: { style: 'fringe', color: '#b9823f' }, bottom: { type: 'jeans', color: '#262b3a' }, shoes: '#ffffff' },
+      colors: { bg: '#fff0e0', bg2: '#f5b37a', tag: '#d9480f' },
       outfit: { top: 'jacket', main: '#22252f', inner: '#e9ecef', trim: '#ffffff', acc: ['cap'], cap: '#e2574c', cap2: '#ffffff' },
       moods: [
         { if: { flag: 'renard_humilie' }, mood: 'angry' },
@@ -129,10 +132,11 @@
       }
     },
 
-    /* ---------------- Hugo, le cochon ---------------- */
+    /* ---------------- Hugo ---------------- */
     {
-      id: 'cochon', name: 'Hugo', short: 'Hugo', role: '5e B', emoji: '🐷', species: 'cochon', speciesName: 'cochon', trustVar: 'trust_cochon',
-      colors: { body: '#f7b0c0', snout: '#f48aa0', dark: '#e07a92', bg: '#ffeef3', bg2: '#f5b6c8', tag: '#d6336c' },
+      id: 'cochon', name: 'Hugo', short: 'Hugo', role: '5e B', trustVar: 'trust_cochon',
+      look: { skin: '#c98e66', hair: { style: 'buzz', color: '#1e1714' }, bottom: { type: 'joggers', color: '#7b808c' }, shoes: '#2b2d35', sole: '#e9e9e9' },
+      colors: { bg: '#ffeef3', bg2: '#f5b6c8', tag: '#d6336c' },
       outfit: { top: 'sweater', main: '#7cb85a', trim: '#f4f1ea', bag: '#3d5a98', acc: ['beanie'], beanie: '#f2b84b', beanie2: '#ffffff' },
       moods: [
         { if: { flag: 'cochon_excuses' }, mood: 'neutral' },
@@ -165,10 +169,11 @@
       }
     },
 
-    /* ---------------- Inès, le cheval ---------------- */
+    /* ---------------- Inès ---------------- */
     {
-      id: 'cheval', name: 'Inès', short: 'Inès', role: '5e B · matériel d\'EPS', emoji: '🐴', species: 'cheval', speciesName: 'jument', trustVar: 'trust_cheval', scale: 1.12, markY: 58,
-      colors: { body: '#a8693c', mane: '#4a2c1a', muzzle: '#d8b08a', dark: '#5a3a22', bg: '#f6ead8', bg2: '#d6b48a', tag: '#8a5a2b' },
+      id: 'cheval', name: 'Inès', short: 'Inès', role: '5e B · matériel d\'EPS', trustVar: 'trust_cheval', scale: 1.04, markY: 50,
+      look: { skin: '#8d5a3c', hair: { style: 'ponytail', color: '#1b1411' }, bottom: { type: 'joggers', color: '#2a6fa6' }, shoes: '#f4f4f2' },
+      colors: { bg: '#f6ead8', bg2: '#d6b48a', tag: '#8a5a2b' },
       outfit: { top: 'tracksuit', main: '#2a7fba', trim: '#ffffff', acc: ['lanyard'], lanyard: '#f2c94c' },
       moods: [
         { if: { flag: 'cheval_engage' }, mood: 'neutral' },
@@ -200,8 +205,9 @@
 
     /* ---------------- Nina, le chien ---------------- */
     {
-      id: 'chien', name: 'Nina', short: 'Nina', role: '5e B', emoji: '🐕', species: 'chien', speciesName: 'chienne', trustVar: 'trust_chien',
-      colors: { body: '#d9a066', chest: '#fff2dc', ears: '#8a5a2b', bg: '#fff3dd', bg2: '#e8c08a', tag: '#c2410c' },
+      id: 'chien', name: 'Nina', short: 'Nina', role: '5e B', trustVar: 'trust_chien',
+      look: { skin: '#e7b58f', hair: { style: 'bob', color: '#7f3a1d' }, eyes: '#4a6a3a', bottom: { type: 'jeans', color: '#4a5f86' }, shoes: '#f4f4f2' },
+      colors: { bg: '#fff3dd', bg2: '#e8c08a', tag: '#c2410c' },
       outfit: { top: 'tshirt', main: '#ef476f', trim: '#ffffff', bag: '#2b2d42', acc: ['headband'], band: '#ffd166' },
       moods: [
         { if: slot('m_matin'), mood: 'angry' },
@@ -237,8 +243,9 @@
 
     /* ---------------- Jade, le chat ---------------- */
     {
-      id: 'jade', name: 'Jade', short: 'Jade', role: '5e B', emoji: '🐱', species: 'chat', speciesName: 'chatte',
-      colors: { body: '#f3e1c8', stripes: '#c9a27a', ear: '#f4b6c2', muzzle: '#ffffff', eyes: '#3a9d5d', bg: '#fdf0f5', bg2: '#e9b7cf', tag: '#a61e4d' },
+      id: 'jade', name: 'Jade', short: 'Jade', role: '5e B',
+      look: { skin: '#f4d6c0', hair: { style: 'long', color: '#2a1c17' }, bottom: { type: 'jeans', color: '#8fa3c4' }, shoes: '#ffffff' },
+      colors: { bg: '#fdf0f5', bg2: '#e9b7cf', tag: '#a61e4d' },
       outfit: { top: 'jacket', main: '#f7f1e3', inner: '#ef476f', bag: '#c8b6ff', acc: ['clip'], clip: '#ffd166' },
       moods: [
         { if: { flag: 'groupe_reagit' }, mood: 'worried' },
@@ -271,10 +278,11 @@
       }
     },
 
-    /* ---------------- Sami, le lapin ---------------- */
+    /* ---------------- Sami ---------------- */
     {
-      id: 'sami', name: 'Sami', short: 'Sami', role: '5e B', emoji: '🐰', species: 'lapin', speciesName: 'lapin',
-      colors: { body: '#c9b8a6', ear: '#f4b6c2', muzzle: '#ffffff', bg: '#eef6f2', bg2: '#b6d7c8', tag: '#2b8a6e' },
+      id: 'sami', name: 'Sami', short: 'Sami', role: '5e B',
+      look: { skin: '#b07a52', hair: { style: 'curly', color: '#1d1512' }, bottom: { type: 'joggers', color: '#2f3442' }, shoes: '#d9d4cc' },
+      colors: { bg: '#eef6f2', bg2: '#b6d7c8', tag: '#2b8a6e' },
       outfit: { top: 'hoodie', main: '#5a6b7d', trim: '#9fd0ea', bag: '#f08a2c', acc: ['headphones'], phones: '#2b2d42', phones2: '#7fd1c7' },
       moods: [{ if: { flag: 'sami_soutien' }, mood: 'neutral' }, { mood: 'shy' }],
       homes: [
@@ -301,8 +309,9 @@
 
     /* ---------------- Adultes ---------------- */
     {
-      id: 'chouette', name: 'Mme Chouette', short: 'Mme Chouette', role: 'CPE', emoji: '🦉', species: 'chouette', notInNotebook: true,
-      colors: { body: '#9a8470', bg: '#f1ece4', bg2: '#c9b8a0', tag: '#6d597a' },
+      id: 'chouette', name: 'Mme Chouette', short: 'Mme Chouette', role: 'CPE', notInNotebook: true, scale: 1.08, markY: 52,
+      look: { skin: '#eac6a8', hair: { style: 'bun', color: '#9b948e' }, eyes: '#4a5a3a', bottom: { type: 'pants', color: '#3a3346' }, shoes: '#3a2a22', sole: '#2a1d18' },
+      colors: { bg: '#f1ece4', bg2: '#c9b8a0', tag: '#6d597a' },
       outfit: { top: 'cardigan', main: '#6d597a', inner: '#f4f1ea', trim: '#f2c94c', acc: ['glasses', 'lanyard'], lanyard: '#3d7cc9' },
       homes: [
         { if: slot('l_recre', { flag: 'conseil_adulte' }), at: [21.2, 20.3], face: 'down', wander: 0.4 },
@@ -313,8 +322,9 @@
       ]
     },
     {
-      id: 'blaireau', name: 'M. Blaireau', short: 'M. Blaireau', role: 'prof d\'EPS', emoji: '🦡', species: 'blaireau', notInNotebook: true,
-      colors: { body: '#8d8f96', bg: '#eceff3', bg2: '#b9c0cc', tag: '#1d3557' },
+      id: 'blaireau', name: 'M. Blaireau', short: 'M. Blaireau', role: 'prof d\'EPS', notInNotebook: true, scale: 1.1, markY: 53,
+      look: { skin: '#d6a07c', hair: { style: 'bald', color: '#77736f' }, beard: 'stubble', bottom: { type: 'joggers', color: '#1d3557' }, shoes: '#f4f4f2' },
+      colors: { bg: '#eceff3', bg2: '#b9c0cc', tag: '#1d3557' },
       outfit: { top: 'tracksuit', main: '#1d3557', trim: '#e63946', acc: ['whistle'] },
       homes: [
         { if: { phase: 'evenement' }, at: [34.6, 25], face: 'left', wander: 0 },
@@ -328,8 +338,9 @@
 
     /* ---------------- Les autres élèves ---------------- */
     {
-      id: 'yanis', name: 'Yanis', short: 'Yanis', role: '5e B', emoji: '🐶', species: 'chien', notInNotebook: true,
-      colors: { body: '#6b4a35', chest: '#d8b08a', ears: '#3a2a1e', spots: '#4a3020', bg: '#f3ece6', bg2: '#cbb39a' },
+      id: 'yanis', name: 'Yanis', short: 'Yanis', role: '5e B', notInNotebook: true,
+      look: { skin: '#7a4b32', hair: { style: 'short', color: '#14100e' }, bottom: { type: 'jeans', color: '#3b4660' }, shoes: '#e2574c', sole: '#ffffff' },
+      colors: { bg: '#f3ece6', bg2: '#cbb39a' },
       outfit: { top: 'tshirt', main: '#ffd166', trim: '#264653', bag: '#264653' },
       homes: [
         { if: { slot: 'l_matin' }, at: [17.4, 24.2], face: 'left', wander: 0 },
@@ -343,8 +354,9 @@
       ]
     },
     {
-      id: 'theo', name: 'Théo', short: 'Théo', role: '5e A', emoji: '🦆', species: 'canard', notInNotebook: true,
-      colors: { body: '#fffdf5', beak: '#f2a33a', bg: '#fffbe6', bg2: '#f2d98a' },
+      id: 'theo', name: 'Théo', short: 'Théo', role: '5e A', notInNotebook: true,
+      look: { skin: '#f2c9a9', hair: { style: 'short', color: '#6b4a2e' }, bottom: { type: 'pants', color: '#b9ab8a' }, shoes: '#3a3f55' },
+      colors: { bg: '#fffbe6', bg2: '#f2d98a' },
       outfit: { top: 'hoodie', main: '#2a9d8f', trim: '#ffffff', acc: ['cap'], cap: '#264653', cap2: '#ffffff' },
       homes: [
         { if: { slot: 'l_matin' }, at: [50, 29.7], face: 'left', wander: 0.5 },
@@ -357,8 +369,9 @@
       ]
     },
     {
-      id: 'lena', name: 'Léna', short: 'Léna', role: '5e B', emoji: '🐈', species: 'chat', notInNotebook: true,
-      colors: { body: '#e9a15a', stripes: '#c06d2a', ear: '#f4b6c2', muzzle: '#fff3e0', eyes: '#3d7cc9', bg: '#fff1e6', bg2: '#f2c094' },
+      id: 'lena', name: 'Léna', short: 'Léna', role: '5e B', notInNotebook: true,
+      look: { skin: '#dfa680', hair: { style: 'braids', color: '#3a2418' }, bottom: { type: 'skirt', color: '#35364a' }, shoes: '#2b2230', sole: '#e9e9e9' },
+      colors: { bg: '#fff1e6', bg2: '#f2c094' },
       outfit: { top: 'sweater', main: '#b5838d', trim: '#ffffff', bag: '#6d597a' },
       homes: [
         { if: { slot: 'l_matin' }, at: [45.6, 10.8], face: 'left', wander: 0.3 },

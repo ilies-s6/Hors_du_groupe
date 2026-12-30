@@ -1,11 +1,11 @@
-# 🐓 Le Cri du Coq
+# 👥 Hors du groupe
 
 Jeu d'enquête et de sensibilisation au harcèlement scolaire, pour les 11-15 ans.
 Navigateur, vue du dessus, aucun outil à installer.
 
-**Épisode 1 : « Le secret de l'agneau »**. Tu incarnes Noé, le coq, délégué de la 5e B
+**Épisode 1 : « Le secret de Milo »**. Tu incarnes Noé, délégué de la 5e B
 au **Collège des Plumes**. Depuis quelques semaines, l'ambiance de la classe a changé :
-Milo, l'agneau, est peu à peu mis à l'écart, au collège comme dans le groupe de
+Milo est peu à peu mis à l'écart, au collège comme dans le groupe de
 discussion de la classe. Observe, écoute, fais des choix, récolte des indices sur
 plusieurs moments et plusieurs jours, déduis qui fait quoi… puis organise une activité
 pour aider Milo à retrouver sa place.
@@ -82,8 +82,9 @@ js/                     MOTEUR (commun à tous les épisodes, aucun texte d'hist
   input.js              clavier
   touch.js              commandes tactiles
   world.js              lecture de la carte, collisions, zones
-  sprites.js            dessin des élèves (vectoriel, tenues, accessoires, humeurs)
-  render.js             sols, décors du collège, bulles, éclairage
+  sprites.js            dessin des élèves et des adultes (vectoriel, coiffures, tenues, humeurs)
+  render.js             sols (matières), décors du collège, bulles
+  light.js              lumière selon le moment, ombres, rayons, nuages, feuilles, oiseaux
   entities.js           le joueur, les personnages, la détection « [E] »
   scenes.js             scènes à surprendre + petites cinématiques
   ambient.js            vie du collège : discussions, ping-pong, basket, foot
@@ -120,9 +121,14 @@ lit ou se joue est dans `episodes/ep1/`.
 Dans `episodes/ep1/characters.js` :
 
 - `name`, `role` : nom et classe affichés.
-- `species` : `coq`, `agneau`, `renard`, `cochon`, `cheval`, `chien`, `chat`, `lapin`,
-  `canard`, `chouette`, `blaireau`.
-- `colors` : couleurs du pelage. `outfit` : tenue (`top: 'hoodie'`, `'tshirt'`,
+- `look` : apparence. `skin` (couleur de peau), `hair: { style, color }` avec `style` parmi
+  `short`, `buzz`, `fringe`, `curly`, `afro`, `long`, `bob`, `ponytail`, `bun`, `braids`, `bald` ;
+  `beard` (`beard`, `moustache`, `stubble`), `eyes`, `bottom: { type, color }` avec `type` parmi
+  `jeans`, `pants`, `joggers`, `shorts`, `skirt` ; `shoes`, `sole`.
+  `scale` agrandit un personnage (les adultes sont un peu plus grands).
+- Les identifiants (`id: 'agneau'`, `'renard'`…) datent de la première version avec des
+  animaux. Ils ne s'affichent nulle part : ne les change pas, les dialogues et indices s'en servent.
+- `colors` : couleurs du fond du portrait (`bg`, `bg2`) et de l'étiquette du nom (`tag`). `outfit` : tenue (`top: 'hoodie'`, `'tshirt'`,
   `'jacket'`, `'cardigan'`, `'tracksuit'`, `'sweater'`), couleurs `main`, `trim`, sac
   et accessoires (`acc: ['glasses', 'cap', 'headphones', ...]`).
 - `homes` : où il se trouve. La première ligne dont la condition `if` est vraie gagne.

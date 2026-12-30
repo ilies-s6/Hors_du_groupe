@@ -26,7 +26,7 @@
    ========================================================= */
 CDC.ep('ep1').dialogues = {
 
-  /* =================== 🐑 MILO =================== */
+  /* =================== MILO =================== */
   agneau: [
     { id: 'agneau_recre', if: { phase: 'enquete', slot: 'l_recre', flag: 'va_voir_milo' }, start: 'a', nodes: {
       a: { who: 'agneau', mood: 'surprised', text: "Noé ? Qu'est-ce que tu fais là ? T'étais avec Maxence…", next: 'b' },
@@ -152,10 +152,10 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["Merci d'être venu me parler, Noé.", "Je vais peut-être essayer… un peu."] }
   ],
 
-  /* =================== 🦊 MAXENCE =================== */
+  /* =================== MAXENCE =================== */
   renard: [
     { id: 'renard_recre', if: { phase: 'enquete', slot: 'l_recre', flag: 'scene_cour_done' }, start: 'a', nodes: {
-      a: { who: 'renard', mood: 'smug', text: "Noé ! Viens, viens. T'as vu la tête de Bêêêlo ce matin ? On aurait dit qu'il allait pleurer.", next: 'b' },
+      a: { who: 'renard', mood: 'smug', text: "Noé ! Viens, viens. T'as vu la tête de Miloser ce matin ? On aurait dit qu'il allait pleurer.", next: 'b' },
       b: { who: 'narr', label: 'Ce que tu ressens', text: "Hugo ricane. Jade te regarde, curieuse de voir ce que tu vas faire. Tout le groupe attend ta réaction.", choices: [
         { act: "Rire avec eux ·", text: "« Hahaha, grave ! »", next: 'r1',
           do: { flags: ['a_ri', 'recre_choix'], add: { reaction: -2, trust_renard: 1 }, rel: { 'cochon|renard': 1 } } },
@@ -259,7 +259,7 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["…Quoi ?", "Ouais, ouais. J'ai compris."] }
   ],
 
-  /* =================== 🐷 HUGO =================== */
+  /* =================== HUGO =================== */
   cochon: [
     { id: 'cochon_fin', if: { phase: 'enquete', slot: 'm_fin', flag: 'scene_surprise_done' }, start: 'a', nodes: {
       a: { who: 'cochon', mood: 'sad', text: "T'as entendu, hein ? …Il dit que si je parle à Milo, je suis plus avec eux.", choices: [
@@ -325,7 +325,7 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["J'espère que Milo acceptera mes excuses…", "Je vais essayer de faire des blagues qui font rire tout le monde. Même lui."] }
   ],
 
-  /* =================== 🐴 INÈS =================== */
+  /* =================== INÈS =================== */
   cheval: [
     { id: 'cheval_casier', if: { phase: 'enquete', slot: 'm_matin' }, start: 'a', nodes: {
       a: { who: 'narr', label: 'Ce que tu vois', text: "Inès fixe le casier de Milo, tagué au marqueur rouge. Elle n'a pas bougé depuis que tu es arrivé.", next: 'b' },
@@ -398,7 +398,7 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["Je suis prête, Noé.", "Cette fois, je resterai pas sans rien faire."] }
   ],
 
-  /* =================== 🐕 NINA =================== */
+  /* =================== NINA =================== */
   chien: [
     { id: 'chien_cpe', if: { phase: 'enquete', slot: 'm_matin', flag: 'nina_cpe', notFlag: 'vs_ensemble' }, repeat: true, start: 'a', nodes: {
       a: { who: 'chien', mood: 'happy', text: "T'es venu ! Je savais que je pouvais compter sur toi.", next: 'b' },
@@ -464,7 +464,7 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["On est une équipe, toi et moi.", "Je garde un œil sur Milo."] }
   ],
 
-  /* =================== 🐱 JADE =================== */
+  /* =================== JADE =================== */
   jade: [
     { id: 'jade_2', if: { phase: 'enquete', flag: 'groupe_reagit', minSlot: 'm_matin' }, start: 'a', nodes: {
       a: { branch: [{ if: { flag: 'stop_ligne' }, next: 'a1' }, { next: 'a2' }] },
@@ -495,7 +495,7 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["T'as vu mes nouvelles barrettes ?", "Je suis pas méchante, tu sais.", "Maxence, il est drôle… la plupart du temps."] }
   ],
 
-  /* =================== 🐰 SAMI =================== */
+  /* =================== SAMI =================== */
   sami: [
     { id: 'sami_2', if: { phase: 'enquete', minSlot: 'm_matin', anyClue: ['c_vus', 'c_photo_volee'] }, start: 'a', nodes: {
       a: { who: 'coq', text: "Sami… lundi soir, t'avais commencé à écrire un message dans le groupe. Puis tu l'as supprimé.", next: 'b' },
@@ -523,7 +523,7 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["…", "(Il hoche la tête sans enlever son casque.)", "Le CDI ferme à 17 h, si tu cherches."] }
   ],
 
-  /* =================== 🦉 MME CHOUETTE (CPE) =================== */
+  /* =================== MME CHOUETTE (CPE) =================== */
   chouette: [
     { id: 'chouette_conseil', if: { phase: 'enquete', slot: 'l_recre', flag: 'conseil_adulte' }, start: 'a', nodes: {
       a: { who: 'coq', text: "Madame… Je sais pas trop quoi faire. Maxence se moque de Milo tout le temps, et tout le monde rit.", next: 'b' },
@@ -576,7 +576,7 @@ CDC.ep('ep1').dialogues = {
     { idle: true, lines: ["Les inscriptions au tournoi sont sur le panneau du hall.", "N'hésite jamais à demander de l'aide, Noé.", "La vie scolaire est ouverte de 7 h 45 à 17 h 30."] }
   ],
 
-  /* =================== 🦡 M. BLAIREAU (EPS) =================== */
+  /* =================== M. BLAIREAU (EPS) =================== */
   blaireau: [
     { id: 'blaireau_1', if: { phase: 'enquete' }, start: 'a', nodes: {
       a: { who: 'blaireau', text: "Noé ! On ne court pas, hein. …Tu voulais me demander quelque chose ?", choices: [

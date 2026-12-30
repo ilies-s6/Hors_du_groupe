@@ -82,13 +82,13 @@
     // ---- Couloir ----
     casier: [
       { id: 'o_casier', if: { minSlot: 'm_matin', phase: 'enquete' }, steps: [
-        '« BÊÊÊ », en grosses lettres rouges, sur le casier de Milo.',
+        '« LOSER », en grosses lettres rouges, sur le casier de Milo.',
         'Le marqueur a bavé. Tout le couloir passe devant. Certains prennent même une photo.',
         'Hier soir la photo, ce matin le casier. Ça ne s\'arrête pas : ça grandit.'
       ], after: { clue: 'c_casier' } },
       { idle: true, if: { phase: ['reintegration', 'evenement', 'fin'], flag: 'adult_informed' }, lines: ['Le tag a été nettoyé. Mme Chouette s\'en est occupée.'] },
       { idle: true, if: { minSlot: 'm_matin' }, lines: ['Le tag rouge est toujours là.'] },
-      { idle: true, lines: ['Le casier de Milo. Un autocollant de BD sur la porte, à moitié arraché.', 'Quelqu\'un a gratté des petits « bêê » au compas, près de la serrure.'] }
+      { idle: true, lines: ['Le casier de Milo. Un autocollant de BD sur la porte, à moitié arraché.', 'Quelqu\'un a gratté des petits « L » au compas, près de la serrure.'] }
     ],
     affiche_couloir: [
       { idle: true, lines: ['« Non au harcèlement. Ne restons pas spectateurs : parlons-en à un adulte. »', 'Tout le monde passe devant cette affiche tous les jours. Qui la lit vraiment ?'] }
@@ -117,7 +117,7 @@
       { id: 'o_panneau', steps: [
         'Le panneau des clubs. Une affiche a été arrachée en vitesse.',
         'Il reste un morceau : « Club BD — le jeudi au CDI — par Milo ». Le dessin est superbe.',
-        'Quelqu\'un a corrigé au marqueur rouge : « Club BÊÊÊDÉ ». Ce n\'est pas une blague innocente.'
+        'Quelqu\'un a corrigé au marqueur rouge : « Club des LOSERS ». Ce n\'est pas une blague innocente.'
       ], after: { clue: 'c_panneau' } },
       { idle: true, lines: ['Le morceau d\'affiche griffonné en rouge est toujours là.'] }
     ],
@@ -155,7 +155,7 @@
       ], after: { clues: ['c_objet', 'c_boite'] } },
       { id: 'o_boite', if: { not: { variant: { objet_lieu: 'boite' } } }, steps: [
         'Tu soulèves le couvercle de la vieille caisse, au fond du local…',
-        'Des morceaux d\'affiche froissés. Tu reconnais le dessin du club BD, et les mots « BÊÊÊDÉ » en rouge.',
+        'Des morceaux d\'affiche froissés. Tu reconnais le dessin du club BD, et les mots « des LOSERS » en rouge.',
         'Quelqu\'un a voulu faire disparaître la preuve.'
       ], after: { clue: 'c_boite' } },
       { idle: true, lines: ['La vieille caisse. Tu as vu ce qu\'elle contient.'] }

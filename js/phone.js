@@ -43,7 +43,7 @@
     }
     if (ph.bg === 'casier') {
       for (var i = 0; i < 6; i++) { ctx.fillStyle = i === 2 ? '#7a9a5a' : '#5b8bbd'; ctx.fillRect(10 + i * 36, 10, 32, h - 20); }
-      ctx.save(); ctx.translate(98, 60); ctx.rotate(-0.15); ctx.fillStyle = '#e5483b'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('BÊÊÊ', 0, 0); ctx.restore();
+      ctx.save(); ctx.translate(98, 60); ctx.rotate(-0.15); ctx.fillStyle = '#e5483b'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('LOSER', 0, 0); ctx.restore();
     }
     if (ph.who) {
       var ch = C.EP.charactersById[ph.who];

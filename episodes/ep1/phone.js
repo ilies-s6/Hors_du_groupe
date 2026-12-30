@@ -32,7 +32,7 @@
   CDC.ep('ep1').phone = {
     threads: [
       /* ---------------- Le groupe de la classe ---------------- */
-      { id: 'classe', name: '5e B 🐓 la classe', icon: '👥', group: true, sub: '28 membres', if: { minSlot: 'l_soir' }, messages: [
+      { id: 'classe', name: '5e B · la classe 👥', icon: '👥', group: true, sub: '28 membres', if: { minSlot: 'l_soir' }, messages: [
         { id: 'k1', from: 'cochon', time: '20:58', text: 'trop calme ce groupe 😴' },
         { id: 'k2', from: 'renard', time: '21:02', text: 'attendez jvous ai gardé le meilleur pour la fin' },
         { id: 'k3', from: 'renard', time: '21:03', text: 'samedi au skatepark 😂😂 il a attendu 2h',

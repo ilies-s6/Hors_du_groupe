@@ -14,11 +14,11 @@
    ========================================================= */
 CDC.ep('ep1').clues = [
   // ---- Le couloir et le hall ----
-  { id: 'c_scene_casier', title: '« Bêêêlo »', place: 'Le couloir des casiers',
-    text: 'Devant son casier, Maxence a accueilli Milo avec un « Bêêêlo ! ». Hugo a bêlé, Jade a ri. Milo a fait semblant de ne rien entendre.',
+  { id: 'c_scene_casier', title: '« Miloser »', place: 'Le couloir des casiers',
+    text: 'Devant son casier, Maxence a accueilli Milo avec un « Miloser ! ». Hugo a fait un « L » de loser sur son front, Jade a ri. Milo a fait semblant de ne rien entendre.',
     points: ['victime:agneau', 'harceleur:renard', 'suiveur:cochon'], action: 'Un surnom lancé devant tout le monde' },
   { id: 'c_casier', title: 'Le casier tagué', place: 'Le couloir des casiers',
-    text: 'Mardi matin, « BÊÊÊ » est écrit au marqueur rouge sur le casier de Milo. Tout le monde passe devant.',
+    text: 'Mardi matin, « LOSER » est écrit au marqueur rouge sur le casier de Milo. Tout le monde passe devant.',
     points: ['victime:agneau', 'harceleur:renard'], action: 'Un casier tagué' },
   { id: 'c_banc', title: 'Les initiales rayées', place: 'Le hall',
     text: 'Sur le banc du hall, la bande de 6e a gravé ses initiales : N, H, I, J, Ni… et un « M ». Le « M » a été rayé à grands traits.',
@@ -27,7 +27,7 @@ CDC.ep('ep1').clues = [
     text: 'Sur la photo de la sortie de 6e, Milo rit au milieu du groupe, à côté d\'Hugo. Sur la photo du voyage de 5e, il est tout au bord, à moitié coupé.',
     points: ['victime:agneau'] },
   { id: 'c_panneau', title: 'L\'affiche du club BD', place: 'Le hall',
-    text: 'L\'affiche du « club BD » dessinée par Milo a été en partie arrachée. Sur ce qu\'il reste, quelqu\'un a corrigé au marqueur rouge : « club BÊÊÊDÉ ».',
+    text: 'L\'affiche du « club BD » dessinée par Milo a été en partie arrachée. Sur ce qu\'il reste, quelqu\'un a corrigé au marqueur rouge : « club des LOSERS ».',
     points: ['victime:agneau', 'harceleur:renard'], action: 'Une affiche moquée' },
   { id: 'c_inscriptions', title: 'Le nom rayé en rouge', place: 'Le hall',
     text: 'Sur la feuille d\'inscription au tournoi, « Milo » a été écrit… puis rayé, d\'une autre écriture, au marqueur rouge.',

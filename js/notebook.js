@@ -101,7 +101,7 @@
       C.Sprites.portrait(cv, ch, { unknown: !known, mood: ch.player ? null : C.NPC.moodOf(ch.id) });
       head.appendChild(cv);
       var info = E('div', 'nb-sheet-info');
-      info.appendChild(E('h3', '', known ? ch.name + ' <small>' + ch.emoji + ' ' + (ch.speciesName || '') + '</small>' : 'Élève inconnu'));
+      info.appendChild(E('h3', '', known ? ch.name + ' <small>' + (ch.player ? '' : (ch.role || '')) + '</small>' : 'Élève inconnu'));
       if (ch.sheet && ch.sheet.subtitle && known) info.appendChild(E('div', 'nb-sub', ch.sheet.subtitle));
       var hypRole = null;
       ep.config.roles.forEach(function (r) { if (S.hyp[r.key] === ch.id) hypRole = (hypRole ? hypRole + ', ' : '') + r.label; });

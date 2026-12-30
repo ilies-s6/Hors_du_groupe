@@ -259,7 +259,7 @@
       var victim = ep.charactersById[cfg.solution.victime];
       var box = C.UI.$('end-card');
       box.innerHTML = '';
-      box.appendChild(E('div', 'end-kicker', '🐓 Fin de l\'épisode'));
+      box.appendChild(E('div', 'end-kicker', '👥 Fin de l\'épisode'));
       box.appendChild(E('h1', '', cfg.title));
       var tbl = E('div', 'end-table');
       function row(k, v) { tbl.appendChild(E('div', 'end-k', k)); tbl.appendChild(E('div', 'end-v', v)); }
