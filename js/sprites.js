@@ -300,14 +300,14 @@
     var b = L.bottom || {}, bt = b.type || 'jeans', bc = b.color || '#3d4a66';
     var shoe = L.shoes || '#f2f2f2', sole = L.sole || '#d9d9d9', skin = SKINOF(L);
     var sd = side(d), walk = Math.sin(s.step), lift = Math.abs(walk);
-    var top = -13.5;
+    var top = -20;
     var legs = sd ? [[-1, walk * 2.6], [1, -walk * 2.6]] : [[-2.6, 0], [2.6, 0]];
     legs.forEach(function (lg, i) {
       var lx = sd ? lg[0] * 0.8 + lg[1] * sd : lg[0];
       var up = sd ? 0 : (i === 0 ? Math.max(0, walk) : Math.max(0, -walk)) * 1.6;
       var y1 = -1.4 - up;
       var bare = bt === 'shorts' || bt === 'skirt';
-      var mid = bt === 'shorts' ? top + 6 : bt === 'skirt' ? top + 4.5 : y1;
+      var mid = bt === 'shorts' ? top + 8.5 : bt === 'skirt' ? top + 8 : y1;
       if (bare) box(ctx, lx - 1.6, mid - 1, 3.2, y1 - mid + 1.2, 1.4, skin);
       if (bt !== 'skirt') box(ctx, lx - 2.2, top, 4.4, mid - top + (bare ? 0 : 0.4), 1.6, bc);
       if (bt === 'joggers' && !bare) box(ctx, lx - 2.1, y1 - 1.8, 4.2, 1.8, 0.8, shade(bc, -0.15), false);
@@ -316,7 +316,7 @@
       oval(ctx, fx, y1 + 0.2, sd ? 3.4 : 2.6, 1.9, shoe);
       ctx.fillStyle = sole; ctx.fillRect(fx - (sd ? 3.2 : 2.4), y1 + 1.1, sd ? 6.4 : 4.8, 0.7);
     });
-    if (bt === 'skirt') path(ctx, [-5.6, top - 0.6, 5.6, top - 0.6, 7, top + 5.2, -7, top + 5.2], bc);
+    if (bt === 'skirt') path(ctx, [-5.6, top - 0.6, 5.6, top - 0.6, 7.2, top + 8.6, -7.2, top + 8.6], bc);
     return lift;
   }
 
@@ -327,7 +327,7 @@
     var arms = sd ? [[0, walk * 2.2]] : [[-1, walk * 1.4], [1, -walk * 1.4]];
     arms.forEach(function (a) {
       var ax = sd ? -sd * 0.5 + a[1] * sd : a[0] * 7.4;
-      var hy = -13.8 + (sd ? 0 : a[1] * 0.4), sx = sd ? -sd * 0.5 : a[0] * 6.8;
+      var hy = -6 + (sd ? 0 : a[1] * 0.4), sx = sd ? -sd * 0.5 : a[0] * 6.8;
       if (!front && !sd) return;
       // manche
       ctx.beginPath();
@@ -430,7 +430,7 @@
 
   /* Proportions : jambes un peu allongées, tête un peu réduite, pour des
      silhouettes de collégiens plutôt que de « grosses têtes ». */
-  var LEG_K = 1.15, BODY_UP = 3.1, HEAD_K = 0.88;
+  var LEG_K = 1, BODY_UP = 7.6, HEAD_K = 0.64;
   function drawFigure(ctx, ch, d, s) {
     var L = ch.look || {}, o = s.outfit || {};
     ctx.save(); ctx.scale(1, LEG_K); legsHuman(ctx, d, s, L); ctx.restore();
@@ -456,6 +456,38 @@
     };
   }
 
+  /* Styles « cinéma » et « bd » : le personnage est dessiné à part, puis éclairé
+     (lumière de côté et contour lumineux) ou encré (contour noir et ombre en aplat). */
+  var OFF = { S: 4, W: 34, H: 64, X: 17, Y: 58 }, offCv = null, offCv2 = null;
+  function drawStyled(ctx, ch, o, style) {
+    var S = OFF.S, w = OFF.W * S, h = OFF.H * S;
+    if (!offCv) { offCv = document.createElement('canvas'); offCv.width = w; offCv.height = h; offCv2 = document.createElement('canvas'); offCv2.width = w; offCv2.height = h; }
+    var g = offCv.getContext('2d'), g2 = offCv2.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h);
+    g.setTransform(S, 0, 0, S, OFF.X * S, OFF.Y * S);
+    drawFigure(g, ch, o.dir || 'down', state(ch, o));
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g2.setTransform(1, 0, 0, 1, 0, 0); g2.globalCompositeOperation = 'source-over'; g2.clearRect(0, 0, w, h);
+    if (style === 'cinema') {
+      g.globalCompositeOperation = 'source-atop';
+      var gr = g.createLinearGradient(0, 0, w, 0);
+      gr.addColorStop(0, 'rgba(255,230,200,0.12)'); gr.addColorStop(0.5, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(15,15,30,0.55)');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g2.drawImage(offCv, 0, 0); g2.globalCompositeOperation = 'source-in'; g2.fillStyle = 'rgba(255,240,215,0.7)'; g2.fillRect(0, 0, w, h);
+      g2.globalCompositeOperation = 'destination-out'; g2.drawImage(offCv, 2.2, 1.5);
+      g.globalCompositeOperation = 'source-over'; g.drawImage(offCv2, 0, 0);
+    } else {
+      // encre : contour autour de la silhouette, ombre en aplat sur le côté droit
+      g.globalCompositeOperation = 'source-atop';
+      g.fillStyle = 'rgba(20,15,30,0.22)'; g.fillRect(w * 0.56, 0, w, h);
+      for (var a = 0; a < 12; a++) g2.drawImage(offCv, Math.cos(a / 12 * Math.PI * 2) * 2.4, Math.sin(a / 12 * Math.PI * 2) * 2.4);
+      g2.globalCompositeOperation = 'source-in'; g2.fillStyle = '#1c1418'; g2.fillRect(0, 0, w, h);
+      g2.globalCompositeOperation = 'source-over'; g2.drawImage(offCv, 0, 0);
+      g.globalCompositeOperation = 'copy'; g.drawImage(offCv2, 0, 0); g.globalCompositeOperation = 'source-over';
+    }
+    ctx.drawImage(offCv, -OFF.X, -OFF.Y, OFF.W, OFF.H);
+  }
+
   C.Sprites = {
         acc: ACC,
     /* Dessine un personnage : (x, y) = position des pattes */
@@ -475,7 +507,9 @@
       var sc = (ch.scale || 1) * (o.scale || 1);
       ctx.scale(sc, sc);
       ctx.translate(0, -bob);
-      drawFigure(ctx, ch, o.dir || 'down', state(ch, o));
+      var style = o.style || C.CHAR_STYLE || 'peint';
+      if (style === 'peint') drawFigure(ctx, ch, o.dir || 'down', state(ch, o));
+      else drawStyled(ctx, ch, o, style);
       ctx.restore();
     },
     /* Portrait pour la boîte de dialogue, le carnet, le téléphone */
